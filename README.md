@@ -4,6 +4,8 @@
 
 The robot picks up a cup, watches the scene through an RGB-D camera, detects the ball, projects the detection into 3D world coordinates and plans a joint-space trajectory that brings the cup under the ball. The same code runs in a PhysX simulation, on the BotOp robot interface and on the real robot.
 
+**Status:** The ball is held in view of the camera, the robot moves the cup underneath it, and the ball is then dropped. Catching a ball in flight does not work yet: image processing and robot motion are too slow.
+
 ![Python](https://img.shields.io/badge/python-3.10+-blue)
 ![robotic](https://img.shields.io/badge/robotic-%E2%89%A50.3.5-orange)
 ![YOLO](https://img.shields.io/badge/ultralytics-YOLO-purple)
@@ -104,7 +106,7 @@ gravity-panda/
 **With [uv](https://docs.astral.sh/uv/) (recommended)**
 
 ```bash
-git clone https://git.tu-berlin.de/stephanie/gravity-panda.git
+git clone https://github.com/James-reynaldo/gravity-panda.git
 cd gravity-panda
 uv sync
 ```
@@ -112,7 +114,7 @@ uv sync
 **With pip**
 
 ```bash
-git clone https://git.tu-berlin.de/stephanie/gravity-panda.git
+git clone https://github.com/James-reynaldo/gravity-panda.git
 cd gravity-panda
 python -m venv .venv
 source .venv/bin/activate
@@ -198,6 +200,12 @@ Press `Ctrl+C` at any time to put the cup back and send the robot home safely. `
 - The planner moves the cup to the ball's **current** position at a fixed catch height; the ball's flight path is not predicted yet. A Kalman filter or ballistic fit over several frames would allow catching a moving ball.
 - Each trajectory is planned with a single KOMO phase and a fixed duration (2 s on BotOp), which limits reaction speed.
 - The ball position comes from a single depth pixel at the bounding-box center, so depth holes or noise at that pixel go straight into the target.
+
+---
+
+## My contribution (James Reynaldo)
+
+- Camera calibration from one ArUco marker at a known position: the idea and the transform calculation ([calibration/calibration](calibration/calibration)). Marker detection and `solvePnP` build on the course skeleton.
 
 ---
 
